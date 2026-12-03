@@ -21,8 +21,11 @@ registrar credentials — you give the user the exact records to create themselv
    Domains, or the CLI) and wait for verification. DNS propagation can take
    minutes to hours — tell the user, don't poll forever.
 4. **If the app uses auth** (passkeys/OAuth), rebind the auth origin
-   (`SITE_URL` / `RP_ID` / `ORIGIN` env vars) to the new domain and re-deploy —
+   (for Convex Auth passkeys, `PASSKEY_RP_ID` and `PASSKEY_ORIGIN` on production) to the new domain and re-deploy —
    otherwise sign-in breaks on the new domain.
+   Changing `PASSKEY_RP_ID` stops existing passkeys from working. If the app
+   already has passkey users, tell the user first and give those people another
+   way to sign in, so they can add a new passkey.
 5. **Verify:** the domain serves the app over HTTPS, including the apex → www
    redirect if configured.
 
